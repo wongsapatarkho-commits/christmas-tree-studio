@@ -1,0 +1,239 @@
+body {
+    background-color: #8f0500;
+    font-family: Arial, sans-serif;
+}
+h1 {
+    
+    text-align: center;
+    font-size: 80px;
+    color: #fbe473;
+    font-family: Georgia, serif;
+    font-style: italic;
+    text-shadow: 5px 6px 3px #4A1018;
+    margin-top: 100px;
+    margin-left: 60px;
+    margin-right: 50px;
+    margin-bottom: 20px;
+}
+
+.username_2{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+img {
+    width: 550px;
+    height: auto;
+    margin-right: 50px;
+    transform: translate(-100px, 30px);
+
+}
+
+.usernamedisplay {
+    background-color: #fbe473;
+    padding: 10px 25px;
+    border-radius:30px ;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    position: absolute;
+    top : 25px;
+    right: 30px;
+    color:#4A1018;
+    font-weight:bold ;
+    margin: 6;
+    text-align: center;
+}
+
+.usernamedisplay{
+    max-width: calc(100vw - 40px);
+    overflow-wrap: anywhere;
+}
+
+#startDesign {
+    width: 280px;
+    min-height: 65px;
+
+    background-color: #fbe473;
+    color: #4A1018;
+
+    border: 3px solid #eeb043;
+    border-radius: 25px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#startDesign:hover {
+    background-color: #ffffff;
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+#startDesign {
+    display: block;
+    margin: 40px auto;
+}
+
+.snow-ground {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 350px;
+
+    display: block;
+    object-fit: fill;
+    object-position: bottom;
+
+    margin: 0;
+    transform: none;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+.snowfall {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    z-index: 2;
+
+    background-image:
+        radial-gradient(4px 4px at 20px 30px ,white, transparent),
+        radial-gradient(3px 3px at 100px 150px, white, transparent),
+        radial-gradient(5px 5px at 200px 80px, white, transparent),
+        radial-gradient(3px 3px at 300px 200px, white, transparent);
+
+    background-size: 350px 350px;
+
+    animation: snowfall 8s linear infinite;
+}    
+@keyframes snowfall {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 350px;
+    }
+}
+
+body {
+    animation: fadeIn 0.8s ease;
+
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+body.fade-out {
+    opacity: 0;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+
+/* =====================================
+   Responsive Design - Mobile
+===================================== */
+
+@media (max-width: 600px) {
+
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .username {
+        position: relative;
+        z-index: 3;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 180px;
+    }
+
+    /* Welcome Title */
+    .username_2 {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .left-content {
+        width: 100%;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: clamp(38px, 10vw, 55px);
+        line-height: 1.2;
+        margin: 20px 10px;
+        text-align: center;
+    }
+
+    /* Christmas Tree Image */
+    .username_2 img {
+        width: 75%;
+        max-width: 350px;
+        height: auto;
+        margin: 10px auto;
+        transform: none;
+    }
+
+    /* Username */
+    .usernamedisplay {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        left: 15px;
+        width: fit-content;
+        max-width: calc(100% - 30px);
+        margin: 0 auto;
+        font-size: 16px;
+    }
+
+    /* Start Design Button */
+    #startDesign {
+        width: 80%;
+        max-width: 280px;
+        min-height: 60px;
+        font-size: 19px;
+        margin: 25px auto;
+        position: relative;
+        z-index: 3;
+    }
+
+    /* Snow Ground */
+    .snow-ground {
+        height: 150px;
+        z-index: 1;
+    }
+
+}

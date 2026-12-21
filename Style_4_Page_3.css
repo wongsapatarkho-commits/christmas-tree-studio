@@ -1,0 +1,900 @@
+
+/* =====================================
+   1. Basic Settings
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #8f1d12;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    animation: pageFadeIn 0.5s ease;
+}
+
+/* =====================================
+   2. Page Transition
+===================================== */
+
+@keyframes pageFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* =====================================
+   3. Main Layout
+===================================== */
+
+.design-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    padding: 15px;
+    gap: 15px;
+    overflow: hidden;
+}
+
+/* =====================================
+   4. Left Decoration Panel
+===================================== */
+
+.decoration-panel {
+    width: 35%;
+    height: 100%;
+    padding: 25px;
+    background-color: #FFF8E7;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.decoration-panel h1 {
+    font-size: 25px;
+    color: #8f0500;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+/* =====================================
+   5. Decoration List
+===================================== */
+
+.decoration-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.decoration-list h2 {
+    font-size: 20px;
+    color: #4A1018;
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #eeb043;
+}
+
+/* =====================================
+   6. Decoration Grid
+===================================== */
+
+.standard-items,
+.custom-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/* =====================================
+   7. Decoration Item
+===================================== */
+
+.decoration-item {
+    background-color: #ffffff;
+    border: 2px solid #eeb043;
+    border-radius: 20px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: all 0.3s ease;
+}
+
+.decoration-item:active {
+    cursor: grabbing;
+}
+
+/* Decoration PNG Preview */
+
+.decoration-image {
+    display: block;
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform 0.3s ease;
+}
+
+.decoration-item:hover .decoration-image {
+    transform: scale(1.08);
+}
+
+/* Decoration Name */
+
+.decoration-item p {
+    font-size: 14px;
+    color: #4A1018;
+    font-weight: bold;
+    margin: 5px 0;
+    text-align: center;
+}
+
+/* Hover Effect */
+
+.decoration-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* =====================================
+   8. Color Picker
+===================================== */
+
+.color-picker {
+    width: 100%;
+    height: 35px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* =====================================
+   9. Right Tree Panel
+===================================== */
+
+.tree-panel {
+    width: 65%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =====================================
+   10. Username Display
+===================================== */
+
+.username-display {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background-color: #fbe473;
+    padding: 10px 25px;
+    border-radius: 30px;
+    color: #4a1018;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 5;
+}
+
+/* =====================================
+   11. Christmas Tree Area
+===================================== */
+
+.tree-area {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 750px;
+    max-height: 850px;
+    isolation: isolate;
+}
+
+/* Tree Background Glow */
+
+.tree-area::before {
+    content: "";
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(255, 215, 100, 0.8) 0%,
+        rgba(255, 190, 50, 0.4) 45%,
+        transparent 75%
+    );
+    filter: blur(45px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Tree Image */
+
+.tree-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================================
+   12. Decoration Layer
+===================================== */
+
+#decoration-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    touch-action: none;
+}
+
+/* Placed Decoration */
+
+.placed-decoration {
+    position: absolute;
+    display: block;
+    font-size: 40px;
+    transform: translate(-50%, -50%);
+    cursor: grab;
+    user-select: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    touch-action: none;
+    -webkit-user-drag: none;
+}
+
+.placed-decoration:active {
+    cursor: grabbing;
+}
+
+/* PNG Decoration Placed on Tree */
+
+.placed-decoration.placed-image {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    pointer-events: auto;
+}
+
+/* =====================================
+   13. Resize Control
+===================================== */
+
+.resize-control {
+    position: absolute;
+    top: 120px;
+    right: 25px;
+    width: 220px;
+    padding: 12px;
+    background-color: #FFF8E7;
+    border: 2px solid #eeb043;
+    border-radius: 15px;
+    z-index: 5;
+}
+
+/* Resize Label */
+
+.resize-control label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #4A1018;
+}
+
+/* Resize Slider */
+
+#decoration-size {
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Size Value */
+
+#size-value {
+    display: block;
+    text-align: center;
+    margin-top: 5px;
+    color: #8f0500;
+    font-weight: bold;
+}
+
+/* =====================================
+   14. Trash Bin
+===================================== */
+
+#trash-bin {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 90px;
+    height: 90px;
+    background-color: #FFF8E7;
+    border: 2px solid #eeb043;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    z-index: 5;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+/* Trash Text */
+
+#trash-bin p {
+    font-size: 13px;
+    font-weight: bold;
+    color: #4A1018;
+    margin: 0;
+}
+
+/* Trash Hover Effect */
+
+#trash-bin.drag-over {
+    transform: translateY(-6px) scale(1.12);
+    box-shadow: 0 8px 20px rgba(255, 215, 100, 0.6);
+    background-color: #fff0bd;
+}
+
+/* =================================
+   15. Selected Decoration Effect
+================================= */
+
+.placed-decoration.selected-decoration {
+    z-index: 10;
+    filter:
+        drop-shadow(0 0 5px #ffe08a)
+        drop-shadow(0 0 12px #ffc83d);
+    animation: decorationGlow 1.2s ease-in-out infinite alternate;
+    outline: none;
+}
+
+@keyframes decorationGlow {
+    from {
+        filter:
+            drop-shadow(0 0 3px #ffe08a)
+            drop-shadow(0 0 7px #ffc83d);
+    }
+
+    to {
+        filter:
+            drop-shadow(0 0 8px #fff2b0)
+            drop-shadow(0 0 18px #ffbf35);
+    }
+}
+
+/* =====================================
+   16. Snow Effect
+===================================== */
+
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* Snow Dots */
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background-color: white;
+    border-radius: 50%;
+    filter: blur(1.5px);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+    opacity: 0.7;
+    pointer-events: none;
+    animation-name: snowFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Snow Falling Animation */
+
+@keyframes snowFall {
+    from {
+        transform: translateY(-10px);
+    }
+
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* =====================================
+   17. Decoration Icon
+===================================== */
+
+.decoration-icon {
+    display: block;
+    cursor: grab;
+    transition: transform 0.2s ease;
+}
+
+.decoration-item:hover .decoration-icon {
+    transform: scale(1.1);
+}
+
+/* =====================================
+   18. Light Preview
+===================================== */
+
+.light-preview {
+    display: block;
+    position: relative;
+    width: 34px;
+    height: 38px;
+    margin: 0 auto 12px;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ffaaa0,
+        #ed5148 70%
+    );
+    border-radius:
+        50% 50% 45% 45% /
+        45% 45% 55% 55%;
+}
+
+/* Light Base */
+
+.light-preview::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 7px;
+    background: #d9b65c;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* =====================================
+   19. Light Placed on Tree
+===================================== */
+
+.placed-decoration.placed-light {
+    display: block;
+    width: 0.85em;
+    height: 0.95em;
+    background: radial-gradient(
+        circle at 35% 30%,
+        white 0%,
+        var(--light-color, #ff3333) 70%
+    );
+    border-radius:
+        50% 50% 45% 45% /
+        45% 45% 55% 55%;
+    animation: lightGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* Light Base on Tree */
+
+.placed-decoration.placed-light::after {
+    content: "";
+    position: absolute;
+    width: 45%;
+    height: 18%;
+    background: #d9b65c;
+    bottom: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* Light Glow Animation */
+
+@keyframes lightGlow {
+    from {
+        filter:
+            drop-shadow(0 0 3px var(--light-color, #ff3333))
+            drop-shadow(0 0 6px var(--light-color, #ff3333));
+    }
+
+    to {
+        filter:
+            drop-shadow(0 0 8px white)
+            drop-shadow(0 0 18px var(--light-color, #ff3333));
+    }
+}
+
+/* Selected Light */
+
+.placed-decoration.placed-light.selected-decoration {
+    animation: lightGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* =====================================
+   20. Light Color Panel
+===================================== */
+
+.light-color-panel {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Color Heading */
+
+.light-color-panel h3 {
+    color: #402020;
+    margin-bottom: 12px;
+    font-size: 19px;
+    text-align: center;
+}
+
+/* Color Options */
+
+.light-color-options {
+    display: grid;
+    grid-template-columns: repeat(3, 32px);
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Color Button */
+
+.light-color {
+    width: 32px;
+    height: 32px;
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Color Button Hover */
+
+.light-color:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 8px #d9b65c;
+}
+
+/* =====================================
+   21. Custom Decoration Layout
+===================================== */
+
+.custom-decoration-area {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+/* Custom Items */
+
+.custom-decoration-area .custom-items {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(110px, 1fr)
+    );
+    justify-items: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Decoration Card */
+
+.custom-decoration-area .decoration-item {
+    width: 100%;
+    max-width: 145px;
+    min-height: 165px;
+    padding: 15px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Light Preview Size */
+
+.custom-decoration-area .light-preview {
+    width: 30px;
+    height: 34px;
+    margin-bottom: 8px;
+}
+
+/* Decoration Name */
+
+.custom-decoration-area .decoration-item p {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+/* =====================================
+   22. Custom Color Panel Position
+===================================== */
+
+.custom-decoration-area .light-color-panel {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-30px);
+}
+
+/* =====================================
+   23. Responsive Layout
+===================================== */
+
+@media (max-width: 650px) {
+    .custom-decoration-area {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* =====================================
+   24. Image Decoration Safety
+===================================== */
+
+.decoration-item img {
+    max-width: 100%;
+}
+
+.placed-image.selected-decoration {
+    cursor: grabbing;
+}
+
+
+
+/* =====================================
+   Finish Design Button
+===================================== */
+
+.finish-design-btn {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: -30px auto 10px;
+    padding: 14px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #b51f27,
+        #7d1018
+    );
+
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    border: 2px solid #eeb043;
+    border-radius: 30px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+.finish-design-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #eeb043,
+        #d99a25
+    );
+
+    color: #4a1018;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.25);
+}
+
+.finish-design-btn:active {
+    transform: scale(0.96);
+}
+
+
+/* Finish Design Disabled */
+
+.finish-design-btn.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(50%);
+}
+
+/* Decoration Count Message */
+
+#decoration-count-message {
+    text-align: center;
+    color: #7d1018;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+
+
+/* =====================================
+   25. Responsive Design
+===================================== */
+
+/* Tablet */
+@media (max-width: 900px) {
+
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .design-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        padding: 15px;
+    }
+
+    .decoration-panel {
+        order: 2;
+        width: 100%;
+        height: auto;
+    }
+
+    .tree-panel {
+        order: 1;
+        width: 100%;
+        height: auto;
+        min-height: 70vh;
+    }
+
+    .tree-area {
+        width: min(90%, 500px);
+        height: 65vh;
+        max-height: 650px;
+    }
+
+    .resize-control {
+        top: 15px;
+        right: 10px;
+    }
+
+    .username-display {
+        top: 15px;
+        left: 10px;
+        right: auto;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .design-container {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .tree-panel {
+        min-height: 65vh;
+        padding-top: 65px;
+    }
+
+    .tree-area {
+        width: 100%;
+        height: 58vh;
+        max-height: 500px;
+    }
+
+    .decoration-panel {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .decoration-panel h1 {
+        font-size: 21px;
+        margin: 5px 0 20px;
+    }
+
+    .decoration-list h2 {
+        font-size: 18px;
+    }
+
+    .standard-items {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .decoration-item {
+        padding: 10px;
+    }
+
+    .decoration-image {
+        width: 60px;
+        height: 60px;
+    }
+
+    .decoration-item p {
+        font-size: 13px;
+    }
+
+    .resize-control {
+        top: 5px;
+        right: 5px;
+        width: 155px;
+        padding: 8px;
+    }
+
+    .resize-control label {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .username-display {
+        top: 5px;
+        left: 5px;
+        padding: 8px 13px;
+        font-size: 13px;
+    }
+
+    #trash-bin {
+        width: 65px;
+        height: 65px;
+        right: 5px;
+        bottom: 5px;
+        font-size: 25px;
+    }
+
+    #trash-bin p {
+        font-size: 11px;
+    }
+
+    .finish-design-btn {
+        font-size: 15px;
+        margin: 10px auto;
+    }
+
+    #decoration-count-message {
+        font-size: 12px;
+    }
+}

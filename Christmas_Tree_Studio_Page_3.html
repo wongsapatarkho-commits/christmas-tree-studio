@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas_Tree_Studio-Design</title>
+
+    <link rel="stylesheet" href="Style_4_Page_3.css">
+    <script src="page_4.js" defer></script>
+</head>
+
+<body>
+
+    <div id="snow-container"></div>
+
+    <main class="design-container">
+
+        <!-- รายการของตกแต่ง -->
+        <section class="decoration-panel">
+
+            <h1>Choose your item for christmas tree</h1>
+
+            <div class="decoration-list">
+
+                <h2>Standard Decoration</h2>
+
+                <div class="standard-items">
+
+                <!-- Christmas Star -->
+                    <div class="decoration-item" draggable="true">
+                        <img
+                            src="Start.PNG"
+                            class="decoration-image"
+                            alt="Christmas Star"
+                        >
+                        <p>Star</p>
+                    </div>
+
+                <!-- Christmas Bell -->
+                    <div class="decoration-item" draggable="true">
+                        <img
+                            src="Bell.PNG"
+                            class="decoration-image"
+                            alt="Christmas Bell"
+                        >
+                        <p>Bell</p>
+                    </div>
+
+                <!-- Gift Box -->
+                    <div class="decoration-item" draggable="true">
+                        <img
+                            src="Gift.PNG"
+                            class="decoration-image"
+                            alt="Gift Box"
+                        >
+                        <p>Gift Box</p>
+                    </div>
+
+                <!-- Snowflake -->
+                    <div class="decoration-item" draggable="true">
+                        <img
+                            src="Snow.PNG"
+                            class="decoration-image"
+                            alt="Snowflake"
+                        >
+                        <p>Snowflake</p>
+                    </div>
+
+                <!-- Christmas Stocking -->
+                    <div class="decoration-item" draggable="true">
+                        <img
+                            src="Shose.PNG"
+                            class="decoration-image"
+                            alt="Christmas Stocking"
+                        >
+                        <p>Stocking</p>
+                    </div>
+
+                <!-- Bow Cane -->
+                    <div class="decoration-item" draggable="true">
+                        <img
+                            src="Bow.PNG"
+                            class="decoration-image"
+                            alt="Bow"
+                        >
+                        <p>Bow</p>
+                    </div>
+
+                </div>
+            </div>
+
+
+                <!-- Custom Decorations -->
+                <h2>Custom Decorations</h2>
+
+                <div class="custom-decoration-area">
+
+                    <!-- Light Card -->
+                    <div class="custom-items">
+
+                        <div class="decoration-item"
+                             data-type="light">
+
+                            <span class="light-preview"></span>
+
+                            <p>Light</p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Light Color Selection -->
+                    <div class="light-color-panel">
+
+                        <h3>Choose Light Color</h3>
+
+                        <div class="light-color-options">
+
+                            <button class="light-color"
+                                data-color="#ff3333"
+                                style="background-color: #ff3333;">
+                            </button>
+
+                            <button class="light-color"
+                                data-color="#ffd700"
+                                style="background-color: #ffd700;">
+                            </button>
+
+                            <button class="light-color"
+                                data-color="#33cc66"
+                                style="background-color: #33cc66;">
+                            </button>
+
+                            <button class="light-color"
+                                data-color="#3399ff"
+                                style="background-color: #3399ff;">
+                            </button>
+
+                            <button class="light-color"
+                                data-color="#ff69b4"
+                                style="background-color: #ff69b4;">
+                            </button>
+
+                            <button class="light-color"
+                                data-color="#ffffff"
+                                style="background-color: #ffffff;">
+                            </button>
+
+                        </div>
+
+                    </div>
+                            <!-- Finish Design Button -->
+                            <a href="Christmas_Tree_Studio_Page_4.html" class="finish-design-btn">
+                                Finish Design
+                            <span>🎄</span>
+                            </a>
+                            <p id="decoration-count-message">
+                                Please decorate your tree with at least 6 items.
+                            </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ต้นคริสต์มาส -->
+        <section class="tree-panel">
+
+            <div class="resize-control">
+
+                <label for="decoration-size">
+                    Decoration Size
+                </label>
+
+                <input
+                    type="range"
+                    id="decoration-size"
+                    min="20"
+                    max="100"
+                    value="40"
+                >
+
+                <span id="size-value">40 px</span>
+
+            </div>
+
+
+            <!-- Username -->
+            <div class="username-display">
+
+                <p id="display-username">Username</p>
+
+            </div>
+
+
+            <!-- Christmas Tree -->
+            <div class="tree-area">
+
+                <img
+                    class="tree-image"
+                    src="IMG_2882.PNG"
+                    alt="Christmas Tree"
+                >
+
+                <div id="decoration-layer"></div>
+
+
+                <!-- Trash Bin -->
+                <div id="trash-bin">
+
+                    🗑️
+                    <p>Trash</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
